@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator c</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 300px;
+      width: 100%;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      flex: 1;
+      margin: 0 0.25rem;
+      padding: 0.5rem;
+      font-size: 1rem;
+      background: #203a43;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2c5364;
+    }
+
+    .result {
+      font-size: 1.2rem;
+      text-align: center;
+      color: #203a43;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Simple Calculator</h1>
+  <div class="calculator">
+    <input type="number" id="num1" placeholder="Enter first number" />
+    <input type="number" id="num2" placeholder="Enter second number" />
+    <input type="number" id="num3" placeholder="Enter  third number" />
+
+
+    <div class="buttons">
+      <button onclick="calculate('add')">+</button>
+    </div>
+
+    <div class="result" id="result">Answer: --</div>
+  </div>
+
+  <script>
+    function calculate(operation) {
+      const num1 = parseFloat(document.getElementById('num1').value);
+      const num2 = parseFloat(document.getElementById('num2').value);
+      const num3 = parseFloat(document.getElementById('num3').value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+        result = 'Please enter both numbers';
+      } else {
+        switch (operation) {
+          case 'add':
+            result = num1 + num2 + num3;
+            break;
+          
+        }
+      }
+
+      document.getElementById('result').textContent = 'Answer: ' + result;
+    }
+  </script>
+
+</body>
+</html>
